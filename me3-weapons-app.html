@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mass Effect 3 Weapons Database</title>
+    <script src="me3-weapons-images.js"></script>
+    <script src="me3-weapons-data.js"></script>
+    <link rel="stylesheet" href="me3-weapons-app-style.css">
+    <style>
+        .main-page-title-img {
+            max-width: 160px;
+            vertical-align: middle;
+        }
+        .theme-swapper {
+            background-color: var(--theme-swap-base);
+            border: 3px solid #000;
+            border-color: var(--theme-swap-dark);
+            border-radius: 200px;
+            height: 32px;
+            width: 32px;
+            font-size: 10px;
+            display: flex;
+            justify-items: center;
+            align-items: center;
+            
+        }
+        .title-grid {
+            display: flex;
+            gap: 48px;
+            width: 100%;
+            justify-self: center;
+            justify-content: center;
+            align-self: center;
+            align-content: center;
+            align-items: center;
+            padding-bottom: 30px;
+        }
+        .title-grid { position: static; }
+.theme-swapper { position: fixed; right: 16px; top: 32px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="title-grid">
+            <div style="display: flex; gap: 32px;">
+                <img class="main-page-title-img" src="ME3Logo.png" alt="" srcset="">
+                <h1 class="main-page-title">Weapons Database Comparator </h1>
+            </div>
+            <span onclick="swapTheme()" class="theme-swapper"></span>
+        </div>
+
+        <div class="controls">
+            <div class="filter-section">
+                <div class="filter-group">
+                    <label for="categoryFilter">Weapon Category:</label>
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="searchFilter">Search Weapon:</label>
+                    <input type="text" id="searchFilter" placeholder="Type weapon name...">
+                </div>
+                <div class="filter-group">
+                    <label for="sortBy">Sort By:</label>
+                    <select id="sortBy">
+                        <option value="name">Name</option>
+                        <option value="damage">Damage (Level I)</option>
+                        <option value="weight">Weight</option>
+                        <option value="magazine">Magazine Size</option>
+                        <option value="rof">Rate of Fire</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 20px; align-items: center;">
+                <button id="clearSelection">Clear Selection</button>
+                <button id="compareBtn" disabled>Compare Selected (0/2)</button>
+                <span>Select up to 2 weapons to compare</span>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="weapons-list" id="weaponsList">
+                <div class="no-selection">Load the JSON data file to start</div>
+            </div>
+
+            <div class="comparison-panel" id="comparisonPanel">
+                <div class="no-selection">Select two weapons to compare their stats</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="me3-weapons-app.js"></script>
+</body>
+</html>
